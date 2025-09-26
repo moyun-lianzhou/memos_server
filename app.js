@@ -75,11 +75,11 @@ const albumRouter = require('./routes/albumRoute');
 const articleRouter = require('./routes/articleRoute');
 
 // 设置路由前缀
-app.use('/api', indexRouter);
-app.use('/api/user', userRouter);
-app.use('/api/photo', photoRouter);
-app.use('/api/album', albumRouter);
-app.use('/api/article', articleRouter);
+app.use('/', indexRouter);
+app.use('/user', userRouter);
+app.use('/photo', photoRouter);
+app.use('/album', albumRouter);
+app.use('/article', articleRouter);
 // 只对特定路由进行限流
 // app.use('/api', limiter);
 

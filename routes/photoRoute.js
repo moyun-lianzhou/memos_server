@@ -15,7 +15,9 @@ router.get('/', async (req, res) => {
     const photos = await Photo.find({ albumId });
     // 对每个元素拼接图片资源路径   
     photos.forEach(photo => {
-      photo.fileName = `${process.env.PROTOCOL}://${process.env.HOST}:${process.env.PORT}/uploads/${userId}/${albumId}/${photo.fileName}`;
+       // 开发环境下需要端口号，生产环境nginx反向代理
+      const domain = process.env.NODE_ENV === 'production' ? `${process.env.PROTOCOL}://${process.env.HOST}` : `${process.env.PROTOCOL}://${process.env.HOST}:${process.env.PORT}`;
+      photo.fileName = `${domain}/uploads/${userId}/${albumId}/${photo.fileName}`;
     })
     res.json(success('获取图片成功', photos))
   } catch (err) {

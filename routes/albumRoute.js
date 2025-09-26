@@ -15,7 +15,9 @@ router.get('/', async (req, res) => {
     const albums = await Album.find({ userId });
     // 对每个元素拼接图片资源路径   
     albums.forEach(album => {
-      album.cover = `${process.env.PROTOCOL}://${process.env.HOST}:${process.env.PORT}/uploads/${userId}/cover/${album.cover}`;
+      // 开发环境下需要端口号，生产环境nginx反向代理
+      const domain = process.env.NODE_ENV === 'production' ? `${process.env.PROTOCOL}://${process.env.HOST}` : `${process.env.PROTOCOL}://${process.env.HOST}:${process.env.PORT}`;
+      album.cover = `${domain}/uploads/${userId}/cover/${album.cover}`;
     })
     res.json(success('获取相册成功', albums));
   } catch (err) {
