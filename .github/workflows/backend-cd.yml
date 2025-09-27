@@ -26,7 +26,7 @@ jobs:
           ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             set -e
             # 进入后端项目目录（提前在服务器创建好）
-            cd /opt/memos-site/memos_backend
+            cd /opt/memos-site/memos_server
 
             # 拉取最新代码
             git pull origin main
