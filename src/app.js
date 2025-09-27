@@ -3,7 +3,7 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const cors = require('cors');
-const connect_mongodb = require('./mongodb/index')
+const connect_mongodb = require('../mongodb/index')
 const rateLimit = require('express-rate-limit');
 const http = require('http');
 
@@ -68,11 +68,11 @@ app.use('/uploads', express.static(path.join(__dirname, 'upload/photos'))); // �
 app.use(limiter); // 将限流器应用于所有请求
 
 // 引入路由
-const indexRouter = require('./routes/index');
-const userRouter = require('./routes/userRoute');
-const photoRouter = require('./routes/photoRoute');
-const albumRouter = require('./routes/albumRoute');
-const articleRouter = require('./routes/articleRoute');
+const indexRouter = require('../routes/index');
+const userRouter = require('../routes/userRoute');
+const photoRouter = require('../routes/photoRoute');
+const albumRouter = require('../routes/albumRoute');
+const articleRouter = require('../routes/articleRoute');
 
 // 设置路由前缀
 app.use('/', indexRouter);
